@@ -4,6 +4,7 @@ export const registerUser= async(formData)=>{
     const response= await API.post('/user/register',formData,{
         headers:{'Content-Type':'multipart/form-data'}
     })
+    console.log(response.data)
     return response.data;
 }
 
