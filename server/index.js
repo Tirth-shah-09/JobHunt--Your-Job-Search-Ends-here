@@ -26,12 +26,17 @@ app.use(cors({
     origin: true,
     credentials: true
 }));
-app.use((req,res,next)=>{
-    res.setHeader("Access-Control-Allow-Origin",'http://localhost:5173');
-    res.setHeader("Access-Control-Allow-Methods",'GET,POST');
-    res.setHeader("Access-Control-Allow-Headers",'Content-Type');
-    next();
-})
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL, // e.g., https://vercel.app (no trailing slash)
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+);
 
 
 
