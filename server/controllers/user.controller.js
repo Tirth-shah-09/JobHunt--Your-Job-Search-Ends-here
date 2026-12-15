@@ -47,6 +47,7 @@ export const register= async (req,res) => {
 export const login= async (req,res)=>{
     try{      
         const {email,password,role}=req.body;
+        
         if(!email || !password || !role){
             return res.status(400).json({
                 message:"Something is missing",
@@ -55,7 +56,7 @@ export const login= async (req,res)=>{
         }
         //Checking  if the email entered by the user is correct or not
         let user=await User.find({email});
-      
+        console.log(user);
         if(!user){
             return res.status(400).json({
                 message:"Invalid email or password",
