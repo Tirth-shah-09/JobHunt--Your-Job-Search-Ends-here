@@ -31,13 +31,13 @@ const allowedOrigins = [
   process.env.FRONTEND_URL, // e.g., https://vercel.app (no trailing slash)
 ].filter(Boolean);
 
+
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: true,
     credentials: true,
   })
 );
-
 
 
 app.use('/user',userRouter);
