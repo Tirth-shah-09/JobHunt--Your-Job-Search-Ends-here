@@ -32,7 +32,7 @@ const App = () => {
         <Route path='/register' element={<Register/>}/>
 
         {/*Student Routes */}
-        <Route path='/jobs' element={<ProtectedRoute allowedRole='student'><Jobs/></ProtectedRoute>}/>
+        <Route path='/jobs' element=<Jobs/>/>
         <Route path='/jobs/:id' element={<ProtectedRoute allowedRole='student'><JobDetails/></ProtectedRoute>}/>
         <Route path='/applied-jobs' element={<ProtectedRoute allowedRole='student'><AppliedJobs/></ProtectedRoute>}/>
 
