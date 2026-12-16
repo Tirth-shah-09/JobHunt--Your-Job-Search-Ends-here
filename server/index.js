@@ -23,21 +23,28 @@ app.set("trust proxy", 1);
 
 const allowedOrigins = [
   "http://localhost:5173",
-  process.env.FRONTEND_URL?.replace(/\/$/, ""), // strip trailing slash if present
+  process.env.FRONTEND_URL?.replace(/\/$/, ""),
 ].filter(Boolean);
+
+const vercelPreviewPattern =
+  /^https:\/\/job-hunt-your-job-search-ends-here(?:-[a-z0-9-]+)?\.vercel\.app$/;
 
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow requests with no Origin header (e.g., curl, Postman, server-to-server)
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        vercelPreviewPattern.test(origin)
+      ) {
         return callback(null, true);
       }
-      return callback(new Error("Not allowed by CORS"));
+      return callback(null, false);
     },
     credentials: true,
   })
 );
+
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
