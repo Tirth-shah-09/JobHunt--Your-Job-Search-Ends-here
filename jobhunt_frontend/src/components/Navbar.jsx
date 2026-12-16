@@ -8,7 +8,7 @@ export default function Navbar(){
 
     const handleLogout=async()=>{
         try {
-            await logoutUser();
+            await logoutuser();
             logout();
             navigate('/login');
         } catch (error) {
