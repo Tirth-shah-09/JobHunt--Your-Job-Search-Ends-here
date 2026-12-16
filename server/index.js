@@ -18,26 +18,41 @@ app.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`);
 });
 
-app.use(express.json());
-app.use(express.urlencoded({extended:true}));
-app.use(cookieParser());
+// Required on Render so Express trusts HTTPS headers from the proxy
+app.set("trust proxy", 1);
 
-app.use(cors({
-    origin: true,
-    credentials: true
-}));
 const allowedOrigins = [
   "http://localhost:5173",
-  process.env.FRONTEND_URL, // e.g., https://vercel.app (no trailing slash)
+  process.env.FRONTEND_URL?.replace(/\/$/, ""), // strip trailing slash if present
 ].filter(Boolean);
-
 
 app.use(
   cors({
-    origin: true,
+    origin(origin, callback) {
+      // Allow requests with no Origin header (e.g., curl, Postman, server-to-server)
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+const isProduction =
+  process.env.NODE_ENV === "production" || Boolean(process.env.RENDER);
+
+// Use these same options in res.cookie(...) and res.clearCookie(...)
+const cookieOptions = {
+  httpOnly: true,
+  secure: isProduction, // true on Render (HTTPS), false on local HTTP
+  sameSite: isProduction ? "none" : "lax", // "none" allows cross-site cookies
+  maxAge: 24 * 60 * 60 * 1000, // 1 day
+};
 
 
 app.use('/user',userRouter);
